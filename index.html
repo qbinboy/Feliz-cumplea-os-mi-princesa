@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operación: Cumpleaños 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--pink:#ff4eb8;--purple:#a855f7;--cyan:#55d9ff;--ink:#050610;--panel:rgba(16,13,35,.82);--white:#f9f5ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#17103b 0%,#080817 55%,#02030a 100%);color:var(--white);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+#stars,.particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.6)}}
+.particle{position:absolute;width:2px;height:35px;background:linear-gradient(transparent,var(--cyan));opacity:.55;animation:warp 5s linear infinite;transform-origin:center}
+@keyframes warp{from{transform:translateY(40vh) translateX(0) rotate(25deg);opacity:0}20%{opacity:.6}to{transform:translateY(-110vh) translateX(80px) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.screen{display:none;width:min(850px,100%);animation:appear .65s ease both}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font:600 12px Orbitron,sans-serif;letter-spacing:2px;color:#ff85d2;text-align:center;margin-bottom:16px;text-transform:uppercase}
+h1,h2,h3{font-family:Orbitron,sans-serif;text-transform:uppercase;letter-spacing:1px;text-align:center;margin:0 0 18px}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.14;background:linear-gradient(90deg,#fff,#ff83d2,#b884ff);background-clip:text;color:transparent;text-shadow:0 0 32px #e448a433}
+h2{font-size:clamp(1.4rem,4vw,2.3rem);color:#ff87d5}h3{font-size:1.15rem;color:#d6a1ff}
+p{line-height:1.8;color:#e8e5f6;text-align:center;font-size:1.02rem}
+.panel{background:var(--panel);border:1px solid #d94fff66;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 0 40px #9b3eff22,inset 0 0 24px #a338ff12;backdrop-filter:blur(12px)}
+.subtitle{max-width:620px;margin:0 auto 24px}
+button{font:700 14px Orbitron,sans-serif;letter-spacing:1px;color:white;border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(100deg,var(--pink),var(--purple));box-shadow:0 0 24px #ff4eb866;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 32px #ff4eb8aa;filter:brightness(1.1)}button:active{transform:scale(.97)}
+.btnrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.small{font-size:.88rem;color:#bdb7d6}.tag{display:inline-block;border:1px solid #55d9ff55;color:#80eaff;border-radius:999px;padding:7px 12px;font:600 11px Orbitron;margin:4px}
+.heart-wrap{display:flex;justify-content:center;margin:24px auto}
+.heart-button{background:transparent;box-shadow:none;padding:0;border:0;font-size:clamp(90px,18vw,150px);line-height:1;animation:beat 1.2s ease-in-out infinite;filter:drop-shadow(0 0 20px #ff4eb8aa)}
+.heart-button:hover{background:transparent;box-shadow:none;transform:scale(1.08)}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.progress{height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:20px auto;max-width:450px;border:1px solid #ffffff20}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));transition:width .5s}
+.quiz-q{font-size:1.15rem;font-weight:800;margin:20px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answers button{font-family:Nunito,sans-serif;letter-spacing:0;text-transform:none;background:#21173e;border:1px solid #a855f766;box-shadow:none;border-radius:14px;padding:16px}.answers button:hover{background:#352157}.answers button.correct{background:#14543d;border-color:#6bffbc}.answers button.wrong{background:#63243d;border-color:#ff7cae}
+@media(max-width:560px){.answers{grid-template-columns:1fr}.panel{border-radius:18px;padding:22px 18px}button{width:100%;max-width:320px}.btnrow{align-items:center;flex-direction:column}}
+.letter{max-height:65vh;overflow:auto;text-align:left;white-space:pre-line;line-height:1.9;padding:22px;background:#09091c99;border:1px solid #ff71c555;border-radius:16px;color:#f4ecff;scrollbar-color:#b45cff #100c24}.letter p{text-align:left}
+.final-date{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}.final-date span{border:1px solid #55d9ff55;background:#101a3188;border-radius:999px;padding:8px 12px;font:600 11px Orbitron;color:#85eaff}
+.hidden{display:none!important}.note{margin-top:18px;font-size:.8rem;color:#c8b8e8;text-align:center}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="particles" id="particles"></div>
+<main>
+<section class="screen active" id="s1">
+<div class="panel">
+<div class="kicker">01.12.2026 // misión especial</div>
+<h1>Operación:<br> cumpleaños</h1>
+<p class="subtitle">Una pequeña aventura preparada exclusivamente para una personita extraordinaria. Hay sorpresas ocultas, recuerdos que desbloquear y un último regalo esperando.</p>
+<div class="btnrow"><button onclick="startMusic();go(2)">INICIAR MISIÓN 🚀</button></div>
+</div></section>
+
+<section class="screen" id="s2">
+<div class="panel">
+<div class="kicker">Fase 1 // autorización</div><h2>Transmisión recibida</h2>
+<p>Hola, mi amor. Hoy no es un día cualquiera, así que he preparado una pequeña aventura para ti. No necesitas resolver nada complicado, simplemente disfruta, porque cada parte de esta misión fue preparada pensando en ti.</p>
+<p class="small">¿Aceptas la misión?</p>
+<div class="btnrow"><button onclick="go(3)">ACEPTAR MISIÓN 💗</button></div>
+</div></section>
+
+<section class="screen" id="s3">
+<div class="panel">
+<div class="kicker">Fase 2 // carga de energía</div><h2>Carga el núcleo</h2>
+<p>El sistema necesita una pequeña dosis de amor para continuar. Toca el corazón para liberar tu sorpresa de cumpleaños.</p>
+<div class="heart-wrap"><button class="heart-button" aria-label="Cargar núcleo" onclick="charge()">💗</button></div>
+<div class="progress"><span id="chargebar"></span></div><p id="chargemsg" class="small">Carga: 0%</p>
+<div class="btnrow hidden" id="chargeNext"><button onclick="go(4)">NÚCLEO ACTIVADO ✨</button></div>
+</div></section>
+
+<section class="screen" id="s4">
+<div class="panel">
+<div class="kicker">Fase 3 // archivos del amor</div><h2>Nuestros recuerdos</h2>
+<p>El sistema ha recopilado algunos momentos de nuestra historia. Resuelve las preguntas para desbloquear el siguiente archivo.</p>
+<div class="btnrow"><button onclick="startQuiz()">ABRIR ARCHIVOS 💫</button></div>
+</div></section>
+
+<section class="screen" id="s5">
+<div class="panel">
+<div class="kicker">Archivo personal // <span id="qnum">1</span> de 6</div><div class="progress"><span id="quizbar"></span></div>
+<div class="quiz-q" id="question"></div><div class="answers" id="answers"></div>
+<p id="quizfeedback" class="small"></p><div class="btnrow hidden" id="quizNext"><button onclick="nextQuestion()">CONTINUAR</button></div>
+</div></section>
+
+<section class="screen" id="s6">
+<div class="panel">
+<div class="kicker">Fase 4 // objeto desconocido</div><h2>¡Nuevo recuerdo desbloqueado!</h2>
+<p>Se ha detectado un paquete especial destinado a la cumpleañera. El sistema recomienda abrirlo.</p>
+<div style="text-align:center;font-size:80px;margin:25px">🎁</div>
+<p>Este regalo no es más que una pequeña forma de recordarte lo mucho que te quiero.</p>
+<div class="btnrow"><button onclick="go(7)">ABRIR REGALO 💝</button></div>
+</div></section>
+
+<section class="screen" id="s7">
+<div class="panel">
+<div class="kicker">Fase 5 // mensaje personal</div><h2>Una carta para ti</h2>
+<p>Hay cosas que no caben en un juego, ni en una misión, ni en ningún sistema. Por eso he guardado unas palabras exclusivamente para ti.</p>
+<div class="btnrow"><button onclick="revealLetter()">LEER CARTA 💌</button></div>
+<div id="lettercontent" class="hidden">
+<div class="letter" id="lettertext"></div>
+<div class="btnrow"><button onclick="go(8)">CONTINUAR ✨</button></div>
+</div>
+</div></section>
+
+<section class="screen" id="s8">
+<div class="panel">
+<div class="kicker">Misión completada // sistema desbloqueado</div>
+<h1 style="font-size:clamp(1.7rem,5vw,3rem)">¡Feliz cumpleaños,<br>mi amor! 🎂✨</h1>
+<div class="final-date"><span>04 DIC · NOS CONOCIMOS</span><span>07 MAR · ANIVERSARIO</span><span>01 DIC · TU DÍA</span></div>
+<p>Ni los miles de kilómetros frenan lo mucho que te quiero. Gracias por hacer que cada llamada, cada partida y cada día valgan la pena desde que llegaste a mi vida.</p>
+<div style="border:1px dashed #ff71c588;background:#35133766;border-radius:16px;padding:20px;margin-top:20px;text-align:center">
+<strong style="color:#ff8bd8">PASE VIP DE CUMPLEAÑOS</strong><br><br>
+Válido por un deseo libre, una cita épica y todo mi tiempo hoy y siempre ♡
+</div>
+<p style="margin-top:28px">Esta misión termina aquí, pero todas las aventuras que quiero vivir contigo apenas comienzan. 💗</p>
+<div class="btnrow"><button onclick="celebrate()">CELEBRAR 🎉</button></div>
+</div></section>
+</main>
+<script>
+const starbox=document.getElementById('stars'), pbox=document.getElementById('particles');
+for(let i=0;i<115;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(1.8+Math.random()*3)+'s';starbox.appendChild(s)}
+for(let i=0;i<35;i++){let p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*5+'s';p.style.animationDuration=(3+Math.random()*5)+'s';pbox.appendChild(p)}
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(musicOn){if(n===2)fadeTo(trackOnce,.28,1600);else if(n===3)fadeTo(trackMemory,.28,1600);else if(n===4||n===5)fadeTo(trackSnowdin,.28,1600);else if(n===6||n===7)fadeTo(trackFallen,.28,1600);else if(n===8)fadeTo(trackHome,.28,1600);}}
+let charges=0;function charge(){if(charges>=5)return;heartSound();charges++;document.getElementById('chargebar').style.width=(charges*20)+'%';document.getElementById('chargemsg').textContent='Carga: '+(charges*20)+'%';if(charges===5){document.getElementById('chargemsg').textContent='¡Núcleo activado! ✨';unlockSound();document.getElementById('chargeNext').classList.remove('hidden')}}
+const quiz=[
+{q:'¿Qué día nos conocimos?',a:['4 de diciembre','7 de marzo','1 de diciembre','11 de agosto'],c:0},
+{q:'¿Qué día celebramos nuestro aniversario?',a:['1 de diciembre','4 de diciembre','7 de marzo','11 de agosto'],c:2},
+{q:'¿En qué juego nos conocimos?',a:['Minecraft','Fortnite','Roblox','Undertale'],c:2},
+{q:'¿Cuándo es el cumpleaños de tu novio?',a:['1 de diciembre','11 de agosto','7 de marzo','4 de diciembre'],c:1},
+{q:'¿Cuándo es tu cumpleaños?',a:['7 de marzo','4 de diciembre','11 de agosto','1 de diciembre'],c:3},
+{q:'¿Qué sueño quiero cumplir contigo?',a:['Ver un atardecer juntos','Nunca jugar juntos','Dejar de hablar','Olvidar nuestras llamadas'],c:0}
+];let qi=0;
+function startQuiz(){qi=0;go(5);renderQuestion()}
+function renderQuestion(){let x=quiz[qi];document.getElementById('qnum').textContent=qi+1;document.getElementById('quizbar').style.width=(qi/quiz.length*100)+'%';document.getElementById('question').textContent=x.q;document.getElementById('quizfeedback').textContent='';document.getElementById('quizNext').classList.add('hidden');let box=document.getElementById('answers');box.innerHTML='';x.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function answer(i,b){let btns=[...document.querySelectorAll('#answers button')];btns.forEach(x=>x.disabled=true);if(i===quiz[qi].c){b.classList.add('correct');document.getElementById('quizfeedback').textContent='¡Respuesta correcta! 💗'}else{b.classList.add('wrong');btns[quiz[qi].c].classList.add('correct');document.getElementById('quizfeedback').textContent='¡Casi! Pero el recuerdo correcto era otro. 💫'}document.getElementById('quizNext').classList.remove('hidden')}
+function nextQuestion(){qi++;if(qi<quiz.length)renderQuestion();else go(6)}
+function revealLetter(){switchToLetterMusic();document.getElementById('lettercontent').classList.remove('hidden');document.getElementById('lettertext').innerHTML=`<p><strong>Para mi amor, en su día especial ❤️</strong></p>
+<p>Mi amor, feliz cumpleaños. ❤️</p>
+<p>Hoy es tu día y, aunque quisiera poder estar a tu lado, abrazarte, darte un besito en la frente y ver tu carita cuando recibes tus regalos, me toca hacerlo desde aquí, desde estos miles de kilómetros que nos separan, pero que nunca han conseguido hacer que te quiera menos.</p>
+<p>No sé si alguna vez te he explicado lo mucho que significa para mí que hayas llegado a mi vida. A veces pienso en todo lo que hemos vivido, en cómo nos conocimos, en todas aquellas llamadas, nuestras partidas, nuestras tonterías, nuestras conversaciones y hasta esos momentos en los que simplemente nos quedamos acompañándonos sin tener mucho que decir. Y me doy cuenta de que, entre tantas cosas, tú te has convertido en alguien a quien quiero tener en mi vida por muchísimo tiempo.</p>
+<p>Me hace ilusión pensar que hoy cumples un año más, que vas creciendo, que vas construyendo tus sueños y que algún día podré estar ahí para acompañarte en muchos de esos momentos. Quiero verte cumplir tus metas, quiero verte feliz, quiero que tengas motivos para sonreír y que, cuando tengas días difíciles, también puedas encontrar en mí un lugar donde sentirte acompañada, querida y tranquila.</p>
+<p>No somos perfectos, mi amor, y tampoco sabemos todas las respuestas. Estamos aprendiendo, creciendo y descubriendo cómo construir algo bonito juntos. Pero hay algo que sí quiero: seguir aprendiendo a quererte bien, cuidar lo que tenemos y que ambos podamos sentirnos queridos, escuchados y comprendidos. No quiero que nuestro amor solamente sea bonito en los días fáciles, quiero que también sepamos cuidarlo cuando las cosas nos cuesten.</p>
+<p>Hoy quisiera regalarte mucho más que cosas. Quisiera regalarte un día lleno de sonrisas, momentos bonitos y la certeza de que hay alguien aquí que piensa en ti con muchísimo cariño. Alguien que, pese a la distancia, se emociona por tu cumpleaños, que busca cómo hacerte sentir especial y que sueña con que algún día podamos vivir todas esas cositas que hoy imaginamos.</p>
+<p>Quiero ese atardecer contigo, caminar a tu lado, conocer esos lugares que tanto quisiste visitar, abrazarte sin tener que calcular cuándo tendremos que despedirnos y poder decirte te amo sin que una pantalla esté en medio de nosotros.</p>
+<p>Gracias por ser tú, por los momentos que me has regalado, por las risas, por las partidas, por las llamadas y por formar parte de mi vida.</p>
+<p>Feliz cumpleaños, mi princesa. Ojalá este nuevo año de tu vida te traiga muchas cosas bonitas, sueños cumplidos, tranquilidad, felicidad y muchísimo amor. Y ojalá yo pueda acompañarte en muchos de esos días, no solamente en este.</p>
+<p><strong>Te amo muchísimo, mi amor. Feliz cumpleaños. ❤️</strong></p>`}
+function celebrate(){for(let i=0;i<80;i++){let el=document.createElement('div');el.textContent=['💗','✨','🎉','🌸'][Math.floor(Math.random()*4)];el.style.position='fixed';el.style.left=Math.random()*100+'vw';el.style.top='-30px';el.style.fontSize=(16+Math.random()*20)+'px';el.style.zIndex='999';el.style.pointerEvents='none';document.body.appendChild(el);let duration=2+Math.random()*3;el.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${window.innerHeight+80}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:duration*1000,easing:'ease-in'});setTimeout(()=>el.remove(),duration*1000)}}
+</script>
+
+<div id="music-control" style="position:fixed;right:14px;bottom:14px;z-index:1000"><button id="musicToggle" style="font-size:11px;padding:11px 14px;opacity:.9" onclick="toggleMusic()">♫ MÚSICA ON</button></div>
+<audio id="trackOnce" src="Once Upon a Time.mp3" preload="auto" loop></audio>
+<audio id="trackMemory" src="034. Memory (UNDERTALE Soundtrack) - Toby Fox.mp3" preload="auto" loop></audio>
+<audio id="trackSnowdin" src="Snowdin Town.mp3" preload="auto" loop></audio>
+<audio id="trackFallen" src="Fallen Down.mp3" preload="auto" loop></audio>
+<audio id="trackHome" src="012. Home (UNDERTALE Soundtrack) - Toby Fox.mp3" preload="auto" loop></audio>
+<script>
+// Banda sonora con las cinco canciones: transiciones suaves por fase.
+const trackOnce=document.getElementById('trackOnce');
+const trackMemory=document.getElementById('trackMemory');
+const trackSnowdin=document.getElementById('trackSnowdin');
+const trackFallen=document.getElementById('trackFallen');
+const trackHome=document.getElementById('trackHome');
+const allTracks=[trackOnce,trackMemory,trackSnowdin,trackFallen,trackHome];
+let musicOn=false, currentTrack=trackOnce, fadeTimer=null;
+allTracks.forEach(t=>t.volume=0);
+// Efectos sintetizados conservados
+let audioCtx=null, master=null;
+function audioInit(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.22;master.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume();}
+function tone(freq,dur,vol=.12,type='sine',delay=0){if(!audioCtx)return;const t=audioCtx.currentTime+delay;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,vol),t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+function heartSound(){audioInit();tone(660,.38,.13,'sine');tone(990,.48,.08,'sine',.09);tone(1320,.55,.045,'triangle',.16)}
+function unlockSound(){audioInit();[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.7,.12,'sine',i*.12));}
+function fadeTo(track, target=.28, duration=1400){
+  if(!musicOn)return;
+  if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}
+  const old=currentTrack;
+  if(track===old && !track.paused){const startVol=track.volume;let step=0;const steps=30;const interval=duration/steps;fadeTimer=setInterval(()=>{step++;track.volume=Math.min(target,startVol+(target-startVol)*(step/steps));if(step>=steps){clearInterval(fadeTimer);fadeTimer=null;}},interval);return;}
+  track.volume=0;track.currentTime=0;track.play().catch(()=>{});
+  const steps=30, interval=duration/steps, oldStart=old.volume;let step=0;
+  fadeTimer=setInterval(()=>{step++;const k=step/steps;old.volume=Math.max(0,oldStart*(1-k));track.volume=Math.min(target,target*k);if(step>=steps){clearInterval(fadeTimer);fadeTimer=null;old.pause();old.currentTime=0;currentTrack=track;}},interval);
+}
+function startMusic(){audioInit();musicOn=true;document.getElementById('musicToggle').textContent='♫ MÚSICA ON';allTracks.forEach(t=>{t.pause();t.currentTime=0;t.volume=0;});currentTrack=trackOnce;trackOnce.play().catch(()=>{});fadeTo(trackOnce,.28,1200);}
+function switchToLetterMusic(){if(musicOn)fadeTo(trackHome,.28,1800);}
+function stopMusic(){musicOn=false;if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}allTracks.forEach(t=>{t.pause();t.currentTime=0;t.volume=0;});document.getElementById('musicToggle').textContent='♫ MÚSICA OFF';}
+function toggleMusic(){if(musicOn)stopMusic();else {if(currentTrack===trackHome){musicOn=true;document.getElementById('musicToggle').textContent='♫ MÚSICA ON';trackHome.play().catch(()=>{});fadeTo(trackHome,.28,1000);}else startMusic();}}
+// Intentar reproducción al abrir el enlace. Algunos navegadores la bloquean; en ese caso,
+// el botón INICIAR MISIÓN sigue activando la música con la interacción del usuario.
+window.addEventListener('load',()=>{trackOnce.volume=.28;trackOnce.play().then(()=>{musicOn=true;currentTrack=trackOnce;document.getElementById('musicToggle').textContent='♫ MÚSICA ON';}).catch(()=>{musicOn=false;trackOnce.volume=0;});});
+</script>
+
+</body></html>
